@@ -91,6 +91,53 @@ Pitfalls:
   **every** version, a direct download link, and a SPT version constraint of only what you tested (`~4.1.6`).
   Details: `knowledge/08-publishing.md` and `knowledge/09-rules-and-licensing.md` if those files are present.
 
+## Owner to-do: what is left before a zip can be hosted on GitHub Releases
+
+Status as of version 0.0.1. Tick items off here as they are done. `[x]` = done, `[ ]` = still to do.
+The mod does not work in game yet: the Core logic is tested, but the plugin is not connected to the game.
+
+### Already done
+- [x] Repo exists and is pushed: https://github.com/Ninja-Development/SPT-Make-me-tank
+- [x] MIT `LICENSE`, `README.md` with build steps, `Detail.md`, `CHANGELOG.md`
+- [x] Plugin GUID `com.murdo.makemetank` and Forge name `Murdo-MakeMeTank` chosen (final)
+- [x] One version source (`Directory.Build.props`), with `set-version.ps1` and `check-version.ps1`
+- [x] `package.ps1` (zip with forward-slash paths, only our own DLLs) and `tools\release.ps1`
+- [x] GitHub Actions workflow for the version check and Core tests
+- [x] Images in `assets/` (owner picks one and uses it on the Forge page by hand)
+
+### A. On a PC with SPT (needed before anything else)
+- [ ] Install SPT 4.1.x (tested target is 4.1.6) in its **own** folder. Never in the live game folder, and never run both at once.
+- [ ] Install dnSpyEx, open `EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll`, and answer
+      `docs/game-lookup-checklist.md`. Item A1 to A5 (how health is stored, and whether the server resets it) decides the design.
+- [ ] Give the answers to Claude, who then writes the real game code: `GameHealthApplier`, the character screen UI, the patches.
+      If the server resets health, a small SPT server mod may be needed too. That would change this plan.
+- [ ] Build on that PC: `.\package.ps1 -SptPath "C:\path\to\SPT"`. The zip must not say "Built WITHOUT the game".
+- [ ] Test in game on a **throwaway profile**: fresh install, set values and Save, start a raid (values apply), second raid without a restart,
+      death and extract, Make default, restart the game (values persist), menus and hideout unaffected, F12 setting works, no FPS drop.
+- [ ] Check `BepInEx\LogOutput.log` for "Make Me Tank loaded" and for errors or failed patches.
+- [ ] Update `README.md` and `Detail.md`: remove "in development, not tried in the game", and describe only what really works.
+- [ ] Choose the release version (for example `0.1.0`) and set it: `.\tools\set-version.ps1 0.1.0`. Write the changes under that heading in `CHANGELOG.md`. Commit and push.
+
+### B. Security scan (every version)
+- [ ] Scan the zip with Windows Defender.
+- [ ] Upload the zip to https://www.virustotal.com/ and keep the report link. The Forge needs a link for **every** version.
+
+### C. On GitHub
+- [ ] Make sure the repo is **public** (the Forge needs public source) and Actions is enabled. Open the Actions tab and check the last run is green.
+- [ ] Install the GitHub CLI (`gh`) on the PC with SPT and run `gh auth login`.
+- [ ] Publish with `.\tools\release.ps1 -SptPath "..." -VirusTotalUrl "https://www.virustotal.com/..."`. Try `-DryRun` first.
+      This creates the release `v<version>` with `MakeMeTank-<version>.zip` attached. Do not rename the zip.
+      (Doing it by hand instead: Releases, Draft a new release, tag `v<version>`, attach the zip, paste the VirusTotal link in the notes.)
+- [ ] Open the direct link in a private browser window and check the zip downloads (not a 404):
+      `https://github.com/Ninja-Development/SPT-Make-me-tank/releases/download/v<version>/MakeMeTank-<version>.zip`
+- [ ] Optional: repo description and topics (spt, tarkov, bepinex), and the repo image.
+
+### D. Later, on the Forge
+- [ ] Use the direct download link from step C, the VirusTotal link, and the chosen image.
+- [ ] SPT version constraint of only what was tested (`~4.1.6`).
+- [ ] Description from `Detail.md`, source link to the repo, licence MIT.
+- [ ] For every new version: repeat B, set the version, run the release script, then update the Forge link.
+
 ## Game code and Harmony pitfalls
 
 - The game's code is read with dnSpyEx (open `Assembly-CSharp.dll`). Search the real names; old tutorials use

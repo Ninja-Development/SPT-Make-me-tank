@@ -1,6 +1,8 @@
 ﻿# Make Me Tank
 
-Set your own max health for each body part.
+For the most part this takes some fun out of the game. But, if you are a newer player and just get insta headshot from a scav layin down, or walk over a mine. This can help.
+
+This gives you some time to aim, or tank a mine or two, take on a tricky boss. You can tune it how you want to match your skill level.
 
 **Status: in development. Not released. Not tried in the game yet.**
 

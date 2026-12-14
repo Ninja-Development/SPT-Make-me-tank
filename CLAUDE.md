@@ -1,4 +1,4 @@
-﻿# CLAUDE.md: SPT client mod (BepInEx 5, C#)
+# CLAUDE.md: SPT client mod (BepInEx 5, C#)
 
 Guidelines and known pitfalls for building a mod for SPT (single-player Escape From Tarkov). Copy this file into
 a new mod's folder as `CLAUDE.md`. Fill in the Project section first, then follow the rest.
@@ -52,11 +52,12 @@ web/                 Optional download page.
 - Pick the final name, GUID and folder name **before the first release**. Renaming later leaves old installs
   behind that load next to the new one (this happened once; `package.ps1` had to delete the old folder).
 - Forge rules: GUID `com.username.modname`; plugin name `Username-ModName`; version is SemVer.
-- The version lives in several places and must match everywhere. Bump all of them together:
-  - `[BepInPlugin(guid, name, version)]` in `Plugin.cs`
-  - `<Version>` in the Plugin `.csproj` (the zip is named from it)
-  - the download link and label on the web page
-  - install/build lines in the README
+- The version has ONE source: `<Version>` in `Directory.Build.props`. Change it only with
+  `.\tools\set-version.ps1 x.y.z`, which also updates README.md, Detail.md and CHANGELOG.md. The plugin reads it at
+  build time (`BuildInfo.Version`), and `package.ps1` names the zip from it.
+- `.\tools\check-version.ps1` fails if any place disagrees. `package.ps1` runs it, and GitHub runs it on every push,
+  and on a `v*` tag it also checks the tag is exactly `v<version>`.
+- When a download link is added to the web page, add a `<!--version-->` marker there and to `set-version.ps1`.
 - SemVer: new feature = minor (1.1.0), fix = patch (1.0.1). Don't bump for unreleased work without being asked.
 
 ## Releasing (read this before any release)

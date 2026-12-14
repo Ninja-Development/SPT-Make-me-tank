@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>MakeMeTank</AssemblyName>
+    <RootNamespace>MakeMeTank.Plugin</RootNamespace>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=src/MakeMeTank.Plugin</PathMap>
+    <Deterministic>true</Deterministic>
+    <!-- Pass the SPT folder to build the game-facing code: -p:SptPath="C:\path\to\SPT" -->
+    <SptPath Condition="'$(SptPath)' == ''"></SptPath>
+  </PropertyGroup>
+
+  <!-- BepInEx is on NuGet, so the skeleton type-checks without the game. Not copied to output. -->
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <!-- No game folder given: use Unity from NuGet so the code still type-checks (typos only). -->
+  <ItemGroup Condition="'$(SptPath)' == ''">
+    <PackageReference Include="UnityEngine.Modules" Version="2022.3.43" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MakeMeTank.Core\MakeMeTank.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Game DLLs: only when SptPath is given. Private=false so they are never copied or shipped. -->
+  <PropertyGroup Condition="'$(SptPath)' != ''">
+    <DefineConstants>$(DefineConstants);GAME</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(SptPath)' != ''">
+    <Reference Include="Assembly-CSharp"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Comfort"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\Comfort.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="spt-reflection"><HintPath>$(SptPath)\BepInEx\plugins\spt\spt-reflection.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <!-- Makes BuildInfo.Version from <Version>, so Plugin.cs never has its own copy. -->
+  <Target Name="MakeBuildInfo" BeforeTargets="CoreCompile">
+    <WriteLinesToFile File="$(IntermediateOutputPath)BuildInfo.g.cs" Overwrite="true"
+      Lines="namespace MakeMeTank.Plugin { internal static class BuildInfo { public const string Version = &quot;$(Version)&quot;%3B } }" />
+    <ItemGroup><Compile Include="$(IntermediateOutputPath)BuildInfo.g.cs" /></ItemGroup>
+  </Target>
+</Project>
+
+
+

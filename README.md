@@ -1,27 +1,39 @@
 ﻿# Make Me Tank
 
-An SPT mod that lets you set a custom max health for each body part.
+Set your own max health for each body part.
 
-**Status: in development. Not released. Not yet tried in the game.**
+**Status: in development. Not released. Not tried in the game yet.**
 
-## What it will do
+Version: <!--version-->0.0.1<!--/version-->
 
-- On the character screen, each body part gets an input box next to it.
-- **Save** (top right) sets max and current health of each body part to the typed value.
-- **Make default** (above Save) puts the normal Tarkov values back.
+## What it does
+- Each body part on the character screen gets an input box.
+- **Save** sets max and current health of each part to the number you typed.
+- **Make default** puts the normal Tarkov values back and applies them.
 - The highest value is 5000. A bigger number becomes 5000. The lowest is 1.
+- Your numbers are saved, so they stay after you restart the game.
 
-Normal values: Head 35, Chest 85, Stomach 70, Arms 60 each, Legs 65 each.
+Normal values: Head 35, Chest 85, Stomach 70, each Arm 60, each Leg 65.
+
+## Install
+Extract the zip into your SPT folder. It puts the mod in `BepInEx/plugins/MakeMeTank/`.
+Your saved numbers are kept in `BepInEx/config/MakeMeTank/health.txt`.
+Delete the plugin folder to remove the mod. Delete the config folder too if you want to forget your numbers.
+
+## Settings
+Press F12 in game. `Enabled` turns the mod on or off.
 
 ## Build
+The plugin needs the game's own DLLs, so a real build only works on a PC with SPT installed.
 
-The plugin needs the game's own DLLs, so it only builds on a PC with SPT installed.
-Build steps will be added when the plugin is finished.
+    .\package.ps1 -SptPath "C:\path\to\SPT"
 
-The logic in `src/MakeMeTank.Core` needs no game. Test it with:
+The zip is written to `dist\`.
+
+Without the game you can still run the logic tests:
 
     dotnet test tests/MakeMeTank.Core.Tests
 
 ## Licence
-
 MIT. See `LICENSE`.
+

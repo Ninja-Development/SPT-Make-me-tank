@@ -1,0 +1,21 @@
+﻿name: test
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 9.0.x }
+      - name: Version is the same everywhere
+        shell: pwsh
+        run: ./tools/check-version.ps1
+      - name: Release tag matches the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: ./tools/check-version.ps1 -Tag "${{ github.ref_name }}"
+      - run: dotnet test tests/MakeMeTank.Core.Tests

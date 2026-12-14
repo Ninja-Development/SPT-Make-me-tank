@@ -65,7 +65,7 @@ web/                 Optional download page.
 Players got "download blocked by Google/Windows Defender" on an unsigned zip of DLLs hosted as a plain file on
 GitHub Pages. Nothing was wrong with the mod: the files were new, unsigned and unknown. Do it this way:
 
-1. Build with `package.ps1` on the machine that has SPT. Test in game.
+0. `tools\release.ps1` does steps 1 and 3 with safety checks (clean tree, pushed, tag unused, tests pass). Run it once to build,\n   then again with `-VirusTotalUrl` to publish. It asks for confirmation. Needs `gh` logged in. Use `-DryRun` to rehearse.\n1. Build with `package.ps1` on the machine that has SPT. Test in game.
 2. Scan the zip with Defender, and upload it to https://www.virustotal.com/. Keep the report link.
 3. Create a **GitHub Release** with tag `v<version>` and attach `dist\<Mod>-<version>.zip` **without renaming it**.
    Put the VirusTotal link in the release notes.

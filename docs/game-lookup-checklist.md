@@ -14,7 +14,7 @@ Write the answers into this file, then we can finish the plugin.
 ## B. Character screen (the UI)
 6. Which screen class is the character/inventory screen with the body picture? Is it reused between visits?
 7. Where is the body picture, and which object can hold new child objects (inputs, buttons)?
-8. Which existing button and input prefabs or styles can we copy so it looks native?
+8. Which existing button, input and check box (toggle) prefabs or styles can we copy so it looks native?
 9. Which methods run when the screen opens and closes? (For adding the UI once and removing it.)
 
 ## C. Raid

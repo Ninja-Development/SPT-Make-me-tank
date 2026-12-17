@@ -7,7 +7,7 @@ a new mod's folder as `CLAUDE.md`. Fill in the Project section first, then follo
 
 - **Mod name:** Make Me Tank
 - **Plugin GUID:** `com.murdo.makemetank`
-- **What it does:** Adds an input box next to each body part on the character screen so the player can set a custom max health per body part. Save sets max and current health to the typed value (limit 1 to 5000). Make default restores the vanilla Tarkov values.
+- **What it does:** Adds an input box next to each body part on the character screen so the player can set a custom max health per body part. Save sets max and current health to the typed value (limit 1 to 5000). Make default restores the vanilla Tarkov values. An "Apply default health" check box at the top applies vanilla values while ticked and keeps the custom ones. A server part (`src/MakeMeTank.Server`, SPT 4.1, .NET 10) adds the armour "IOTV Gen5 BOSS" to Ragman. Its values and permanent item IDs are in `src/MakeMeTank.Core/BossArmor.cs`.
 - **Target:** SPT 4.1.x (tested on 4.1.6), Unity 2022.3 Mono, BepInEx 5, `netstandard2.1`
 - **Repository:** _(public GitHub URL)_
 
@@ -113,10 +113,15 @@ The mod does not work in game yet: the Core logic is tested, but the plugin is n
       If the server resets health, a small SPT server mod may be needed too. That would change this plan.
 - [ ] Build on that PC: `.\package.ps1 -SptPath "C:\path\to\SPT"`. The zip must not say "Built WITHOUT the game".
 - [ ] Test in game on a **throwaway profile**: fresh install, set values and Save, start a raid (values apply), second raid without a restart,
-      death and extract, Make default, restart the game (values persist), menus and hideout unaffected, F12 setting works, no FPS drop.
+      death and extract, Make default, "Apply default health" on and off (also across a restart), restart the game (values persist), menus and hideout unaffected, F12 setting works, no FPS drop.
 - [ ] Check `BepInEx\LogOutput.log` for "Make Me Tank loaded" and for errors or failed patches.
 - [ ] Update `README.md` and `Detail.md`: remove "in development, not tried in the game", and describe only what really works.
 - [ ] Choose the release version (for example `0.1.0`) and set it: `.\tools\set-version.ps1 0.1.0`. Write the changes under that heading in `CHANGELOG.md`. Commit and push.
+
+- [ ] Armour: the server starts and logs "IOTV Gen5 BOSS added to Ragman", the offer shows at Ragman level 1 for 10,000 with no limit,
+      the armour can be bought, worn and repaired, shows class 6, and takes hits in a raid. Also check what happens to a profile
+      holding it when the mod is removed.
+- [ ] Later: black, grey and orange textures (needs the game files; check the Forge rules on edited game assets first).
 
 ### B. Security scan (every version)
 - [ ] Scan the zip with Windows Defender.

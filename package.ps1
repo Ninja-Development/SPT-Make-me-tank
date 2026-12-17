@@ -19,10 +19,21 @@ $buildArgs = @("build", $proj, "-c", "Release", "--nologo")
 if ($SptPath) { $buildArgs += "-p:SptPath=$SptPath" }
 & dotnet @buildArgs
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
+# The server part (the armour) needs no game files, only the .NET 10 SDK.
+$server = Join-Path $root "src\MakeMeTank.Server\MakeMeTank.Server.csproj"
+& dotnet build $server -c Release --nologo
+if ($LASTEXITCODE -ne 0) { throw "Server build failed" }
 if (-not $SptPath) { Write-Warning "Built WITHOUT the game. This zip is a test only. Do not release it." }
 
 $out = Join-Path $root "src\MakeMeTank.Plugin\bin\Release\netstandard2.1"
-$files = @("MakeMeTank.dll", "MakeMeTank.Core.dll")   # only our own DLLs
+$serverOut = Join-Path $root "src\MakeMeTank.Server\bin\Release\net10.0"
+# zip path = built file. Only our own DLLs. Forward slashes on purpose.
+$files = [ordered]@{
+    "BepInEx/plugins/MakeMeTank/MakeMeTank.dll"          = Join-Path $out "MakeMeTank.dll"
+    "BepInEx/plugins/MakeMeTank/MakeMeTank.Core.dll"     = Join-Path $out "MakeMeTank.Core.dll"
+    "SPT/user/mods/MakeMeTank/MakeMeTank.Server.dll"     = Join-Path $serverOut "MakeMeTank.Server.dll"
+    "SPT/user/mods/MakeMeTank/MakeMeTank.Core.dll"       = Join-Path $serverOut "MakeMeTank.Core.dll"
+}
 $dist = Join-Path $root "dist"
 New-Item -ItemType Directory -Force $dist | Out-Null
 $zip = Join-Path $dist "MakeMeTank-$version.zip"
@@ -32,10 +43,9 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [System.IO.Compression.ZipFile]::Open($zip, "Create")
 try {
-    foreach ($f in $files) {
-        $src = Join-Path $out $f
+    foreach ($entry in $files.Keys) {
+        $src = $files[$entry]
         if (-not (Test-Path $src)) { throw "Missing $src" }
-        $entry = "BepInEx/plugins/MakeMeTank/$f"      # forward slashes on purpose
         [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $src, $entry)
     }
 } finally { $archive.Dispose() }

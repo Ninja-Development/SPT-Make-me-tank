@@ -1,0 +1,8 @@
+newmtl fabric
+Kd 0.1490 0.1569 0.1686
+newmtl plate
+Kd 0.3608 0.3804 0.4078
+newmtl pouch
+Kd 0.2118 0.2235 0.2392
+newmtl trim
+Kd 0.9098 0.4392 0.1098

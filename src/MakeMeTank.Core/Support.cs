@@ -72,6 +72,10 @@ namespace MakeMeTank.Core
         }
 
         public const float InputWidthPx = 70f, InputHeightPx = 28f, ButtonWidthPx = 140f, ButtonHeightPx = 32f;
+        // "Apply default health" check box: centred at the top of the character screen.
+        public const float CheckBoxX = 0.5f, CheckBoxTopMarginPx = 16f, CheckBoxSizePx = 24f;
+        public const string CheckBoxLabel = "Apply default health";
+
         public const float ButtonMarginPx = 16f, ButtonGapPx = 8f; // from the top-right corner; Make default sits above Save
     }
 }

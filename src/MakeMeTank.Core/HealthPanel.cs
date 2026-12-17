@@ -14,8 +14,8 @@ namespace MakeMeTank.Core
         public bool Ok => Invalid.Count == 0 && Error == null && Applied;
     }
 
-    /// <summary>The logic behind the character-screen panel: input text, Save, Make default.
-    /// The UI only shows Inputs and calls Save / MakeDefault.</summary>
+    /// <summary>The logic behind the character-screen panel: input text, Save, Make default and the
+    /// "Apply default health" check box. The UI only shows the state and calls these methods.</summary>
     public sealed class HealthPanel
     {
         private readonly string _file;
@@ -25,6 +25,12 @@ namespace MakeMeTank.Core
 
         public HealthValues Values { get; private set; } = new HealthValues();
         public bool FileWasDamaged { get; private set; }
+
+        /// <summary>The check box. While on, vanilla health is applied and the custom Values are only kept.</summary>
+        public bool ApplyDefault { get; private set; }
+
+        /// <summary>What the character should have right now.</summary>
+        public HealthValues Effective => ApplyDefault ? new HealthValues() : Values;
 
         public HealthPanel(string filePath, IHealthApplier applier, Action<string> log)
         {
@@ -38,18 +44,28 @@ namespace MakeMeTank.Core
         /// <summary>Reads the saved file. Missing file: vanilla. Damaged file: log, run on vanilla, leave the file alone.</summary>
         public void Load()
         {
-            var loaded = HealthValuesFile.Load(_file, out string error);
+            var loaded = HealthValuesFile.Load(_file, out string error, out bool applyDefault);
             if (error != null) { FileWasDamaged = true; _log.Write("Could not read saved health: " + error); }
             Values = loaded ?? new HealthValues();
+            ApplyDefault = applyDefault;
             RefreshInputs();
         }
 
-        /// <summary>Applies the saved values again (for example at raid start).</summary>
+        /// <summary>Applies the current health again (for example at raid start).</summary>
         public bool Reapply()
         {
-            bool ok = _applier.Apply(Values, out string err);
+            bool ok = _applier.Apply(Effective, out string err);
             if (!ok) _log.Write("Could not apply health: " + err);
             return ok;
+        }
+
+        /// <summary>Ticking or unticking takes effect at once. Custom values and text in the boxes are not changed.</summary>
+        public SaveResult SetApplyDefault(bool on)
+        {
+            var result = new SaveResult();
+            ApplyDefault = on;
+            PersistAndApply(result);
+            return result;
         }
 
         public SaveResult Save()
@@ -78,6 +94,11 @@ namespace MakeMeTank.Core
         {
             Values = next;
             RefreshInputs();
+            PersistAndApply(result);
+        }
+
+        private void PersistAndApply(SaveResult result)
+        {
             try
             {
                 if (FileWasDamaged && File.Exists(_file))
@@ -85,11 +106,11 @@ namespace MakeMeTank.Core
                     File.Copy(_file, _file + ".bad", true); // keep the damaged file instead of silently losing it
                     FileWasDamaged = false;
                 }
-                HealthValuesFile.Save(_file, Values);
+                HealthValuesFile.Save(_file, Values, ApplyDefault);
             }
             catch (Exception ex) { result.Error = ex.Message; _log.Write("Could not save health: " + ex.Message); }
 
-            result.Applied = _applier.Apply(Values, out string err);
+            result.Applied = _applier.Apply(Effective, out string err);
             if (!result.Applied) { result.ApplyError = err; _log.Write("Could not apply health: " + err); }
         }
 

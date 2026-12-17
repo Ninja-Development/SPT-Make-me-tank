@@ -10,7 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: 9.0.x }
+        with:
+          dotnet-version: |
+            9.0.x
+            10.0.x
       - name: Version is the same everywhere
         shell: pwsh
         run: ./tools/check-version.ps1
@@ -19,3 +22,4 @@ jobs:
         shell: pwsh
         run: ./tools/check-version.ps1 -Tag "${{ github.ref_name }}"
       - run: dotnet test tests/MakeMeTank.Core.Tests
+      - run: dotnet build src/MakeMeTank.Server -c Release

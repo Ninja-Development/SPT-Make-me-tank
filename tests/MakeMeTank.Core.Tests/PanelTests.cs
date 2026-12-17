@@ -46,6 +46,54 @@ public class PanelTests : IDisposable
     }
 
     [Fact]
+    public void CheckBox_bypasses_custom_values_until_unticked()
+    {
+        var a = new FakeApplier(); var p = new HealthPanel(File_, a, _ => { }); p.Load();
+        p.SetInput(BodyPart.Head, "500"); p.Save();
+        Assert.True(p.SetApplyDefault(true).Ok);
+        Assert.True(a.Last.IsVanilla());
+        Assert.Equal(500, p.Values[BodyPart.Head]);      // custom value kept
+        Assert.Equal("500", p.GetInput(BodyPart.Head));
+
+        var p2 = new HealthPanel(File_, a, _ => { }); p2.Load();   // restart: still ticked
+        Assert.True(p2.ApplyDefault);
+        p2.Reapply(); Assert.True(a.Last.IsVanilla());
+
+        p2.SetApplyDefault(false);
+        Assert.Equal(500, a.Last[BodyPart.Head]);
+    }
+
+    [Fact]
+    public void Save_while_ticked_stores_custom_but_applies_default()
+    {
+        var a = new FakeApplier(); var p = new HealthPanel(File_, a, _ => { }); p.Load();
+        p.SetApplyDefault(true);
+        p.SetInput(BodyPart.Chest, "900"); p.Save();
+        Assert.True(a.Last.IsVanilla());
+        p.SetApplyDefault(false);
+        Assert.Equal(900, a.Last[BodyPart.Chest]);
+    }
+
+    [Fact]
+    public void Unsaved_text_survives_ticking_the_box()
+    {
+        var p = new HealthPanel(File_, new FakeApplier(), _ => { }); p.Load();
+        p.SetInput(BodyPart.Head, "77");
+        p.SetApplyDefault(true);
+        Assert.Equal("77", p.GetInput(BodyPart.Head));
+        Assert.Equal(35, p.Values[BodyPart.Head]);
+    }
+
+    [Fact]
+    public void File_without_checkbox_line_loads_with_box_off()
+    {
+        var old = HealthValuesFile.Serialize(new HealthValues()).Replace("ApplyDefault=false\n", "");
+        Assert.True(HealthValuesFile.TryParse(old, out _, out bool box));
+        Assert.False(box);
+        Assert.False(HealthValuesFile.TryParse(old + "ApplyDefault=maybe\n", out _));
+    }
+
+    [Fact]
     public void Apply_failure_is_reported_and_logged_once()
     {
         var a = new FakeApplier { Ready = false }; var logs = new System.Collections.Generic.List<string>();

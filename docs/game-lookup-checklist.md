@@ -24,3 +24,11 @@ Write the answers into this file, then we can finish the plugin.
 ## D. Safety
 12. What happens to health that is already damaged or blacked out when max changes?
 13. Is there any anti-cheat or integrity check on the profile that a changed value would trip?
+
+## E. Healing with meds (one use fills the limb)
+The rule is written: `HealthPanel.HealAmount`. It only needs connecting.
+14. Which method restores a limb's HP when the player uses a medkit, in a raid and outside one (stash, hideout)?
+15. Which method handles surgery kits on a destroyed limb, and where is the lowered max health set?
+16. How is the medkit's remaining resource reduced? A full heal should cost the same as one normal use,
+    never more than the kit has left, so a big limb does not empty the kit.
+17. How to tell the player apart from bots, so bots heal as normal.

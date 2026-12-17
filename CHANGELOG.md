@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- No fall damage (server mod; not yet run in a real server).
 - New armour, IOTV Gen5 BOSS (server mod; not yet run in a real server).
 - "Apply default health" check box (logic and tests only; not on screen yet).
 

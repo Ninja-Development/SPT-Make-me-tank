@@ -29,6 +29,11 @@ namespace MakeMeTank.Core
         /// <summary>The check box. While on, vanilla health is applied and the custom Values are only kept.</summary>
         public bool ApplyDefault { get; private set; }
 
+        /// <summary>How much HP a med should give the player's limb. With custom health, one use fills it.
+        /// With "Apply default health" ticked, the game's own amount is kept.</summary>
+        public double HealAmount(double current, double max, double vanillaAmount) =>
+            ApplyDefault ? vanillaAmount : Math.Max(0, max - current);
+
         /// <summary>What the character should have right now.</summary>
         public HealthValues Effective => ApplyDefault ? new HealthValues() : Values;
 

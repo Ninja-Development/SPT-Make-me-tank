@@ -19,6 +19,11 @@ Version: <!--version-->0.0.1<!--/version-->
 
 Normal values: Head 35, Chest 85, Stomach 70, each Arm 60, each Leg 65.
 
+## No fall damage
+
+With the server part installed, falling does not hurt, from any height. This is always on.
+It changes a setting for the whole game, so it covers bots too.
+
 ## IOTV Gen5 BOSS armour
 A much stronger copy of the IOTV Gen4 (Full Protection Kit).
 - Every insert and plate is class 6 and has 10 times the durability.

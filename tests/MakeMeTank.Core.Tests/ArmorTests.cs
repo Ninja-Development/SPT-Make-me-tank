@@ -22,6 +22,7 @@ public class ArmorTests
     {
         Assert.Equal(520, BossArmor.Boost(52));
         Assert.Equal(6, BossArmor.ArmorClass);
+        Assert.Equal(1.0, BossArmor.TotalWeightKg);
         Assert.Equal(10000, BossArmor.PriceRoubles);
         Assert.Equal(1, BossArmor.LoyaltyLevel);
         Assert.Equal("IOTV Gen5 BOSS", BossArmor.Name);

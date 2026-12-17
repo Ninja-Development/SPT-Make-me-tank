@@ -15,6 +15,7 @@ namespace MakeMeTank.Core
 
         public const int DurabilityMultiplier = 10;
         public const int ArmorClass = 6;          // the game's highest class
+        public const double TotalWeightKg = 1.0;   // the vest carries it all; its inserts weigh nothing
         public const int PriceRoubles = 10000;
         public const int LoyaltyLevel = 1;
 

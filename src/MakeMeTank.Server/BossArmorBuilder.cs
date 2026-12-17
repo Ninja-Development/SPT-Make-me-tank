@@ -46,7 +46,9 @@ namespace MakeMeTank.Server
                     result.Items.Add(Clone(original, newId, insert.Parent, handbookParent, BossArmor.Name + " " + slot.Name,
                         new TemplateItemProperties
                         {
-                            Durability = durability, MaxDurability = durability, ArmorClass = BossArmor.ArmorClass
+                            Durability = durability, MaxDurability = durability, ArmorClass = BossArmor.ArmorClass,
+                            Weight = 0,
+                            SpeedPenaltyPercent = 0, MousePenalty = 0, WeaponErgonomicPenalty = 0
                         }, addToHandbook: false));
                 }
 
@@ -67,7 +69,11 @@ namespace MakeMeTank.Server
             }
 
             result.Items.Add(Clone(BossArmor.OriginalVestId, BossArmor.VestId, vest.Parent, handbookParent, BossArmor.Name,
-                new TemplateItemProperties { Slots = slots }, addToHandbook: true));
+                new TemplateItemProperties
+                {
+                    Slots = slots, Weight = BossArmor.TotalWeightKg,
+                    SpeedPenaltyPercent = 0, MousePenalty = 0, WeaponErgonomicPenalty = 0
+                }, addToHandbook: true));
             return result;
         }
 

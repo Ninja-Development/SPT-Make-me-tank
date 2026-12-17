@@ -10,7 +10,7 @@ Version: <!--version-->0.0.1<!--/version-->
 - "Apply default health" check box: normal health until you untick it, your numbers are kept
 - Your numbers are saved between sessions
 - F12 setting to turn the mod off
-- New armour: IOTV Gen5 BOSS. Class 6, 10 times the durability. Ragman level 1, 10,000 roubles.
+- New armour: IOTV Gen5 BOSS. Class 6, 10 times the durability, 1 kg, no movement, turning or ergonomics penalties. Ragman level 1, 10,000 roubles.
   It looks like the MultiCam IOTV. Sell it before removing the mod.
 
 Install: extract the zip into your SPT folder.

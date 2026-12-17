@@ -22,6 +22,8 @@ Normal values: Head 35, Chest 85, Stomach 70, each Arm 60, each Leg 65.
 ## IOTV Gen5 BOSS armour
 A much stronger copy of the IOTV Gen4 (Full Protection Kit).
 - Every insert and plate is class 6 and has 10 times the durability.
+- It weighs 1 kg with its own inserts and plates. Normal plates add their own weight.
+- It has no penalty to movement speed, turning or ergonomics, like light armour. Normal plates bring their own penalties.
 - Sold by Ragman, loyalty level 1, for 10,000 roubles. No buy limit.
 - It looks like the normal MultiCam IOTV. A new colour scheme is not done yet.
 

@@ -8,7 +8,10 @@
     <PathMap>$(MSBuildProjectDirectory)=src/MakeMeTank.Plugin</PathMap>
     <Deterministic>true</Deterministic>
     <!-- Pass the SPT folder to build the game-facing code: -p:SptPath="C:\path\to\SPT" -->
-    <SptPath Condition="'$(SptPath)' == ''"></SptPath>
+    <!-- An unset MSBuild property already reads as "", so no default assignment is needed here.
+         (One used to be here; assigning a global property back to itself made NuGet's restore
+         evaluate it as unset even when -p:SptPath was given, pulling in the no-game fallback
+         packages alongside the real game references and breaking the build.) -->
   </PropertyGroup>
 
   <!-- BepInEx is on NuGet, so the skeleton type-checks without the game. Not copied to output. -->
@@ -28,14 +31,30 @@
   <!-- Game DLLs: only when SptPath is given. Private=false so they are never copied or shipped. -->
   <PropertyGroup Condition="'$(SptPath)' != ''">
     <DefineConstants>$(DefineConstants);GAME</DefineConstants>
+    <!-- Stops MSBuild walking the full dependency graph of each DLL below (hundreds of other
+         Tarkov/Unity assemblies) just to resolve the handful of types this plugin uses. -->
+    <_FindDependencies>false</_FindDependencies>
   </PropertyGroup>
   <ItemGroup Condition="'$(SptPath)' != ''">
     <Reference Include="Assembly-CSharp"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\UnityEngine.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UI"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <!-- UIElement (base of InventoryScreenHealthPanel) extends Sirenix's SerializedMonoBehaviour. -->
+    <Reference Include="Sirenix.Serialization"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\Sirenix.Serialization.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Comfort"><HintPath>$(SptPath)\EscapeFromTarkov_Data\Managed\Comfort.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="spt-reflection"><HintPath>$(SptPath)\BepInEx\plugins\spt\spt-reflection.dll</HintPath><Private>false</Private></Reference>
+    <!-- spt-reflection.dll is not referenced here. The real game DLLs above once made an
+         unrelated BepInEx member (Paths.ConfigPath) unresolvable at compile time (CS0117); the
+         root cause turned out to be an unqualified-symbol lookup bug in this Roslyn version, not
+         spt-reflection.dll specifically, and is fixed in Plugin.cs by qualifying that one member
+         access (see its comment). Still, avoiding a hard compile-time dependency on another
+         plugin's DLL is the usual BepInEx pattern for optional interop: BackendSessionAccess.cs
+         reaches SPT.Reflection.Utils.PatchConstants by reflection (its type name and member name
+         are the only things that file needs) and casts the result to EFT.IProfileSession, which
+         Assembly-CSharp.dll already defines. -->
+    <!-- HarmonyLib comes from BepInEx.Core's own HarmonyX dependency, not from the game's
+         0Harmony.dll: referencing that copy too just made MSBuild pick one of the two at random. -->
   </ItemGroup>
   <!-- Makes BuildInfo.Version from <Version>, so Plugin.cs never has its own copy. -->
   <Target Name="MakeBuildInfo" BeforeTargets="CoreCompile">
@@ -44,6 +63,3 @@
     <ItemGroup><Compile Include="$(IntermediateOutputPath)BuildInfo.g.cs" /></ItemGroup>
   </Target>
 </Project>
-
-
-

@@ -1,6 +1,6 @@
-﻿<Project>
+<Project>
   <!-- The ONE place the version is set. Change it with tools\set-version.ps1, never by hand. -->
   <PropertyGroup>
-    <Version>0.0.1</Version>
+    <Version>1.0.0</Version>
   </PropertyGroup>
 </Project>

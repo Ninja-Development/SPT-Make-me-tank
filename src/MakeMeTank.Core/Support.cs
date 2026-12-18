@@ -55,27 +55,25 @@ namespace MakeMeTank.Core
     {
         public struct Anchor { public float X, Y; public Anchor(float x, float y) { X = x; Y = y; } }
 
-        // Inputs sit just outside the body: head/arms/legs on their own side.
+        // Positions below are fractions measured on a real character-screen screenshot, so each
+        // input sits just under its matching native label. The body faces the camera, so the
+        // player's own left/right is mirrored on screen: RightArm/RightLeg land on screen-left.
         public static Anchor InputFor(BodyPart part)
         {
             switch (part)
             {
-                case BodyPart.Head: return new Anchor(0.70f, 0.08f);
-                case BodyPart.Chest: return new Anchor(0.70f, 0.28f);
-                case BodyPart.Stomach: return new Anchor(0.70f, 0.44f);
-                case BodyPart.LeftArm: return new Anchor(0.10f, 0.32f);
-                case BodyPart.RightArm: return new Anchor(0.90f, 0.32f);
-                case BodyPart.LeftLeg: return new Anchor(0.25f, 0.80f);
-                case BodyPart.RightLeg: return new Anchor(0.75f, 0.80f);
+                case BodyPart.Head: return new Anchor(0.745f, 0.27f);
+                case BodyPart.Chest: return new Anchor(0.52f, 0.23f);
+                case BodyPart.Stomach: return new Anchor(0.52f, 0.47f);
+                case BodyPart.RightArm: return new Anchor(0.24f, 0.46f);
+                case BodyPart.LeftArm: return new Anchor(0.81f, 0.46f);
+                case BodyPart.RightLeg: return new Anchor(0.32f, 0.69f);
+                case BodyPart.LeftLeg: return new Anchor(0.72f, 0.69f);
                 default: throw new ArgumentOutOfRangeException(nameof(part));
             }
         }
 
-        public const float InputWidthPx = 70f, InputHeightPx = 28f, ButtonWidthPx = 140f, ButtonHeightPx = 32f;
-        // "Apply default health" check box: centred at the top of the character screen.
-        public const float CheckBoxX = 0.5f, CheckBoxTopMarginPx = 16f, CheckBoxSizePx = 24f;
-        public const string CheckBoxLabel = "Apply default health";
-
+        public const float InputWidthPx = 80f, InputHeightPx = 30f, ButtonWidthPx = 140f, ButtonHeightPx = 32f;
         public const float ButtonMarginPx = 16f, ButtonGapPx = 8f; // from the top-right corner; Make default sits above Save
     }
 }

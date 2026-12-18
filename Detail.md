@@ -1,13 +1,12 @@
-﻿# Make Me Tank
+# Make Me Tank
 
 Pick your own max health for every body part.
 
-Version: <!--version-->0.0.1<!--/version-->
+Version: <!--version-->1.0.0<!--/version-->
 
 - An input box next to each body part on the character screen
 - Save sets max and current health to your numbers (1 to 5000)
 - Make default brings back the normal Tarkov values
-- "Apply default health" check box: normal health until you untick it, your numbers are kept
 - Your numbers are saved between sessions
 - F12 setting to turn the mod off
 - No fall damage, for you and for bots.

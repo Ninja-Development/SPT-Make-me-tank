@@ -3,6 +3,7 @@ Builds the plugin and writes dist\MakeMeTank-<version>.zip.
 Usage:  .\package.ps1 -SptPath "C:\path\to\SPT"     (real release build, needs the game)
         .\package.ps1                               (no game: skeleton only, for trying this script)
 The zip extracts straight into the SPT folder: BepInEx/plugins/MakeMeTank/MakeMeTank.dll
+and SPT_Runtime/user/mods/MakeMeTank/MakeMeTank.Server.dll (SPT 4.1's .NET server folder).
 #>
 param([string]$SptPath = "")
 $ErrorActionPreference = "Stop"
@@ -31,8 +32,8 @@ $serverOut = Join-Path $root "src\MakeMeTank.Server\bin\Release\net10.0"
 $files = [ordered]@{
     "BepInEx/plugins/MakeMeTank/MakeMeTank.dll"          = Join-Path $out "MakeMeTank.dll"
     "BepInEx/plugins/MakeMeTank/MakeMeTank.Core.dll"     = Join-Path $out "MakeMeTank.Core.dll"
-    "SPT/user/mods/MakeMeTank/MakeMeTank.Server.dll"     = Join-Path $serverOut "MakeMeTank.Server.dll"
-    "SPT/user/mods/MakeMeTank/MakeMeTank.Core.dll"       = Join-Path $serverOut "MakeMeTank.Core.dll"
+    "SPT_Runtime/user/mods/MakeMeTank/MakeMeTank.Server.dll" = Join-Path $serverOut "MakeMeTank.Server.dll"
+    "SPT_Runtime/user/mods/MakeMeTank/MakeMeTank.Core.dll"   = Join-Path $serverOut "MakeMeTank.Core.dll"
 }
 $dist = Join-Path $root "dist"
 New-Item -ItemType Directory -Force $dist | Out-Null
